@@ -11,7 +11,10 @@ Deno.test("makeTestSoundFont() round-trips through write()/parse() (SF2, no code
 
   const parsed = parse(bytes);
   assertEquals(parsed.presetHeaders.length, 1);
-  assertEquals(parsed.presetHeaders[0].presetName.replace(/\0+$/, ""), "Test Sine");
+  assertEquals(
+    parsed.presetHeaders[0].presetName.replace(/\0+$/, ""),
+    "Test Sine",
+  );
   assertEquals(parsed.sampleHeaders.length, 1);
   assertEquals(parsed.samples[0].type, "pcm16");
   assertEquals(parsed.sampleHeaders[0].sampleRate, 44100);
