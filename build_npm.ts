@@ -12,6 +12,9 @@ await build({
     "./src/_wasm-encoder-worker.ts",
   ],
   outDir: "./npm",
+  compilerOptions: {
+    lib: ["ESNext"],
+  },
   shims: {
     deno: true,
   },
