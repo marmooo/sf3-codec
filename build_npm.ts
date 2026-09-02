@@ -28,7 +28,7 @@ await build({
       url: "https://github.com/marmooo/sf3-codec/issues",
     },
     // Every module here only defines functions/classes at the top level
-    // (encode/decode workers spawn lazily, inside createDefault*()) -- safe
+    // (encode/decode workers spawn lazily, inside createDefault*()) README.md safe
     // for bundlers to tree-shake, e.g. dropping createDefaultDecoder (and its
     // @wasm-audio-decoders/ogg-vorbis dependency) for encode-only consumers.
     sideEffects: false,
