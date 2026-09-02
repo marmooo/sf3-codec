@@ -1,0 +1,18 @@
+{
+  "name": "@marmooo/sf3-codec",
+  "exports": {
+    ".": "./src/mod.ts",
+    "./encoder": "./src/encoder.ts",
+    "./decoder": "./src/decoder.ts"
+  },
+  "imports": {
+    "@deno/dnt": "jsr:@deno/dnt@^0.43.2",
+    "@marmooo/soundfont": "npm:@marmooo/soundfont@^0.3.2",
+    "@wasm-audio-decoders/ogg-vorbis": "npm:@wasm-audio-decoders/ogg-vorbis@^0.1.20",
+    "wasm-media-encoders": "npm:wasm-media-encoders@^0.7.0"
+  },
+  "nodeModulesDir": "auto",
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.unstable", "deno.worker"]
+  }
+}
