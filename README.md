@@ -56,26 +56,3 @@ never decodes SF3 samples back to PCM:
 ```js
 import { createDefaultEncoder } from "@marmooo/sf3-codec/encoder";
 ```
-
-## Tests
-
-```
-deno task test
-```
-
-`tests/decoder_test.ts` and `tests/pipeline_test.ts` actually invoke
-`createDefaultDecoder()`/`write()` with a real Ogg Vorbis round-trip under
-whichever runtime `deno test` runs on -- this is what would have caught
-runtime-specific codec bugs (like Deno rejecting classic Web Workers) before
-publishing, rather than only after a user hit them.
-
-Tests build their fixture SoundFont in memory (`tests/fixtures.ts`'s
-`makeTestSoundFont()`), so they don't depend on any binary file. If you also
-want physical fixture files (e.g. to test `sf2-to-sf3`'s or `soundfont-split`'s
-CLIs by hand), generate them once with:
-
-```
-deno task fixtures
-```
-
-This writes `fixtures/TestSoundFont.sf2` and `fixtures/TestSoundFont.sf3`.
