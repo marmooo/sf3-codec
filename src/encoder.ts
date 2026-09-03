@@ -13,6 +13,7 @@
 import { fileURLToPath } from "node:url";
 import { Worker as NodeWorker } from "node:worker_threads";
 import type { SF3Encoder } from "@marmooo/soundfont";
+import { isDenoRuntime } from "./_runtime.ts";
 
 export interface DefaultEncoderOptions {
   // Vorbis VBR quality passed to wasm-media-encoders [-1, 10].
@@ -38,18 +39,12 @@ type WorkerLike = {
 };
 
 type DenoGlobal = {
-  Deno?: { execPath?: unknown };
   navigator?: { hardwareConcurrency?: number };
   Worker?: new (
     scriptURL: string | URL,
     options?: { type?: string },
   ) => WorkerLike;
 };
-
-function isDenoRuntime(): boolean {
-  const d = (globalThis as DenoGlobal).Deno;
-  return typeof d !== "undefined" && typeof d.execPath === "function";
-}
 
 function resolveWorkerPath(): string {
   const self = import.meta.url;

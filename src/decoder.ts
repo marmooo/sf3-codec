@@ -22,6 +22,7 @@ import {
   OggVorbisDecoderWebWorker,
 } from "@wasm-audio-decoders/ogg-vorbis";
 import type { SF3Decoder, SF3DecodeResult } from "@marmooo/soundfont";
+import { isDenoRuntime } from "./_runtime.ts";
 
 export interface DefaultDecoderOptions {
   // How many worker threads to keep. Defaults to
@@ -33,14 +34,8 @@ export interface DefaultDecoderOptions {
 }
 
 type DenoGlobal = {
-  Deno?: { execPath?: unknown };
   navigator?: { hardwareConcurrency?: number };
 };
-
-function isDenoRuntime(): boolean {
-  const d = (globalThis as DenoGlobal).Deno;
-  return typeof d !== "undefined" && typeof d.execPath === "function";
-}
 
 function defaultPoolSize(): number {
   const nav = (globalThis as DenoGlobal).navigator;

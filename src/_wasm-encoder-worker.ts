@@ -13,17 +13,19 @@
 // package. Encoder init + message wiring runs inside an async boot().
 
 import { createOggEncoder, type WasmMediaEncoder } from "wasm-media-encoders";
+import { isDenoRuntime } from "./_runtime.ts";
 
 type WorkerGlobal = typeof globalThis & {
-  Deno?: unknown;
   postMessage?: (msg: unknown, transfer?: ArrayBuffer[]) => void;
   onmessage?: ((ev: MessageEvent) => void) | null;
 };
 
 const g = globalThis as WorkerGlobal;
-const isNode = typeof g.Deno === "undefined" &&
-  typeof process !== "undefined" &&
-  Boolean(process.versions?.node);
+// Not `typeof g.Deno === "undefined"`: dnt's Deno shim (shims: { deno: true
+// }) polyfills a `Deno` global inside this worker under Node too, which
+// made that check false there. isDenoRuntime() checks navigator.userAgent
+// instead, which the shim has no reason to fake (see _runtime.ts).
+const isNode = !isDenoRuntime();
 
 function toFloat32(pcm: Int16Array): Float32Array {
   const out = new Float32Array(pcm.length);
