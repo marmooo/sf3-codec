@@ -56,3 +56,7 @@ never decodes SF3 samples back to PCM:
 ```js
 import { createDefaultEncoder } from "@marmooo/sf3-codec/encoder";
 ```
+
+## License
+
+MIT
