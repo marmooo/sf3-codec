@@ -39,5 +39,10 @@ await build({
   postBuild() {
     Deno.copyFileSync("LICENSE", "npm/LICENSE");
     Deno.copyFileSync("README.md", "npm/README.md");
+    Deno.writeTextFileSync(
+      "npm/.npmignore",
+      "/esm/fixtures/\n/script/fixtures/\n",
+      { append: true },
+    );
   },
 });
