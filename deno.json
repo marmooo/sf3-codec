@@ -6,7 +6,7 @@
     "./decoder": "./src/decoder.ts"
   },
   "imports": {
-    "@deno/dnt": "jsr:@deno/dnt@^0.43.2",
+    "@deno/dnt": "jsr:@deno/dnt@^0.44.0",
     "@marmooo/soundfont": "npm:@marmooo/soundfont@^0.3.4",
     "@std/assert": "jsr:@std/assert@^1.0.19",
     "@wasm-audio-decoders/ogg-vorbis": "npm:@wasm-audio-decoders/ogg-vorbis@^0.1.20",
