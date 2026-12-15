@@ -20,7 +20,7 @@ await build({
   },
   package: {
     name: "@marmooo/sf3-codec",
-    version: "0.0.4",
+    version: "0.0.5",
     description: "Vorbis encoder/decoder for SF3 SoundFont samples.",
     license: "MIT",
     repository: {
